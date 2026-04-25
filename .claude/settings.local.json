@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x *)",
+      "Bash(python3 main.py mal_test.py)",
+      "Bash(C:\\\\Users\\\\caman\\\\AppData\\\\Local\\\\Python\\\\bin\\\\python.exe *)"
+    ]
+  }
+}

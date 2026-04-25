@@ -1,0 +1,9 @@
+# Dependencies for ML Vulnerability Scanner
+# Core
+python-dotenv==1.0.1
+ollama==0.4.0
+numpy==1.26.4
+
+# Testing
+pytest==8.0.0
+pytest-mock==3.14.0
