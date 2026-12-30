@@ -21,3 +21,8 @@ mal_test.py
 # OS
 .DS_Store
 Thumbs.db
+
+# Packaging
+build/
+dist/
+*.egg-info/
