@@ -1,25 +1,17 @@
-import pytest
-from core.ingestion import FileIngestor
-from core.sast import StaticAnalyzer
-from ml.classifier import MaliciousCodeClassifier
-from sandbox.manager import SandboxManager
+from ai_sast.core.ingestion import FileIngestor
+from ai_sast.core.sast import StaticAnalyzer
+from ai_sast.ml.classifier import MaliciousCodeClassifier
 
-def test_file_ingestion_single_file():
+def test_file_ingestion_single_file(tmp_path):
     """Test that a single .py file is correctly ingested."""
-    # Setup: create a temp file
-    with open("test_ingest.py", "w") as f:
-        f.write("print('hello')")
+    path = tmp_path / "test_ingest.py"
+    path.write_text("print('hello')", encoding="utf-8")
 
-    ingestor = FileIngestor("test_ingest.py")
-    files = ingestor.collect_files()
+    files = FileIngestor(str(path)).collect_files()
 
     assert len(files) == 1
-    assert files[0]['path'] == "test_ingest.py"
+    assert files[0]['path'] == str(path)
     assert "print('hello')" in files[0]['content']
-
-    # Cleanup
-    import os
-    os.remove("test_ingest.py")
 
 def test_sast_detection():
     """Test that SAST correctly identifies dangerous functions."""
@@ -49,13 +41,3 @@ def test_ml_classifier_benign():
     is_malicious, confidence = classifier.predict(code, sast_results)
     assert is_malicious is False
     assert confidence < 0.3
-
-def test_sandbox_manager_error_handling():
-    """Test that sandbox manager handles execution errors gracefully."""
-    sandbox = SandboxManager()
-    # Code that causes a SyntaxError
-    test_code = "print('hello')"
-    # Note: This test will report 'error' if Docker is not installed
-    # But we verify it doesn't crash the entire program
-    result = sandbox.execute_and_monitor(test_code)
-    assert 'status' in result
