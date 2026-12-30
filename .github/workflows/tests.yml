@@ -28,9 +28,9 @@ jobs:
       - name: Run the tests
         run: python -m pytest
       - name: Scan this project with the installed command
-        run: ai-sast . --exclude examples --exclude tests --fail-on low
+        run: flowsast . --exclude examples --exclude tests --fail-on low
       - name: Check that the demo file fails the scan
         run: |
           code=0
-          ai-sast examples || code=$?
+          flowsast examples || code=$?
           test "$code" -eq 1

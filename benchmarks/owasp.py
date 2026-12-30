@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ai_sast.pipeline import scan  # noqa: E402
+from flowsast.pipeline import scan  # noqa: E402
 
 # Benchmark category -> rules that report it. A category missing from both
 # tables is one that neither tool claims to detect.

@@ -1,7 +1,7 @@
 """Some calls are only dangerous with certain arguments."""
 import pytest
 
-from ai_sast.core.sast import StaticAnalyzer
+from flowsast.core.sast import StaticAnalyzer
 
 
 def flagged(code):

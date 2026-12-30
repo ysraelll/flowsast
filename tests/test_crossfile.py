@@ -1,7 +1,7 @@
 """Following user input from one file to another."""
 import pytest
 
-from ai_sast.pipeline import scan
+from flowsast.pipeline import scan
 
 VIEW = "from flask import request\n"
 RUN = "import os\ndef run(cmd):\n    os.system(cmd)\n"

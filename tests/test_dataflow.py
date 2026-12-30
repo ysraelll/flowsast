@@ -3,7 +3,7 @@ import textwrap
 
 import pytest
 
-from ai_sast.core.sast import StaticAnalyzer
+from flowsast.core.sast import StaticAnalyzer
 
 HEADER = "import os, pathlib, shlex, sqlite3\nfrom flask import Flask, abort, request, send_file\napp = Flask('x')\n"
 

@@ -1,7 +1,7 @@
 """The analyzer must see through every way of importing a dangerous function."""
 import pytest
 
-from ai_sast.core.sast import StaticAnalyzer
+from flowsast.core.sast import StaticAnalyzer
 
 
 def flagged(code):

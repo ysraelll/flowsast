@@ -3,9 +3,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from ai_sast.core.ingestion import FileIngestor
-from ai_sast.core.sast import analyze_files
-from ai_sast.ml.classifier import MaliciousCodeClassifier
+from flowsast.core.ingestion import FileIngestor
+from flowsast.core.sast import analyze_files
+from flowsast.ml.classifier import MaliciousCodeClassifier
 
 
 @dataclass

@@ -7,7 +7,7 @@ import sys
 import pytest
 from mcp import Client, StdioServerParameters
 
-from ai_sast.mcp_server import build_server, main, project_root
+from flowsast.mcp_server import build_server, main, project_root
 
 VULNERABLE = "import os\nos.system(x)\n"
 FROM_REQUEST = "import os\nfrom flask import request\nos.system(request.args['c'])\n"
@@ -146,7 +146,7 @@ def test_missing_mcp_package(root, monkeypatch, capsys):
 def test_as_a_separate_program(root):
     """The way assistants start it: over stdin and stdout."""
     (root / "a.py").write_text(FROM_REQUEST)
-    server = StdioServerParameters(command=sys.executable, args=["-m", "ai_sast.mcp_server", "--root", str(root)],
+    server = StdioServerParameters(command=sys.executable, args=["-m", "flowsast.mcp_server", "--root", str(root)],
                                    env={"PYTHONPATH": os.getcwd()})
     result = call(server)
     assert result.structured_content["findings"][0]["severity"] == "high"

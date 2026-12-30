@@ -6,8 +6,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
-from ai_sast import __version__
-from ai_sast.core.rules import RULES, SEVERITIES
+from flowsast import __version__
+from flowsast.core.rules import RULES, SEVERITIES
 
 COLORS = {'high': '\033[31m', 'medium': '\033[33m', 'low': '\033[36m'}
 RESET = '\033[0m'
@@ -127,7 +127,7 @@ def to_sarif(result) -> str:
         'version': '2.1.0',
         'runs': [{
             'tool': {'driver': {
-                'name': 'AI Vulnerability Scanner',
+                'name': 'FlowSAST',
                 'version': __version__,
                 'rules': [{
                     'id': rule.id,

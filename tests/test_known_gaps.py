@@ -6,7 +6,7 @@ reminder to move it to the regular tests.
 """
 import pytest
 
-from ai_sast.core.sast import StaticAnalyzer
+from flowsast.core.sast import StaticAnalyzer
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="not detected yet")

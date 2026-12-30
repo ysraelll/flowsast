@@ -1,9 +1,9 @@
 """Regression tests: one bad file must never crash or silently shrink a scan."""
 import pytest
 
-from ai_sast.core.ingestion import FileIngestor
-from ai_sast.core.sast import StaticAnalyzer
-from ai_sast.pipeline import scan
+from flowsast.core.ingestion import FileIngestor
+from flowsast.core.sast import StaticAnalyzer
+from flowsast.pipeline import scan
 
 
 @pytest.fixture
@@ -40,7 +40,7 @@ def test_analyzer_survives_other_parser_errors(monkeypatch, error):
     def fail(_):
         raise error("parser gave up")
 
-    monkeypatch.setattr("ai_sast.core.sast.ast.parse", fail)
+    monkeypatch.setattr("flowsast.core.sast.ast.parse", fail)
     results = StaticAnalyzer().analyze("x = 1", "t.py")
     assert [r["type"] for r in results] == ["Syntax Error"]
 

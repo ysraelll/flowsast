@@ -3,9 +3,9 @@ import re
 import warnings
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from ai_sast.core.dataflow import PATH, DataFlow
-from ai_sast.core.project import Project, SourceFile, Summaries, follow_data
-from ai_sast.core.rules import DANGEROUS_CALLS, RULES
+from flowsast.core.dataflow import PATH, DataFlow
+from flowsast.core.project import Project, SourceFile, Summaries, follow_data
+from flowsast.core.rules import DANGEROUS_CALLS, RULES
 
 # Only dangerous when they run the command through a shell
 SHELL_OPTIONAL = {

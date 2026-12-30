@@ -15,7 +15,7 @@ import re
 from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, FrozenSet, List, Optional, Set, Tuple
 
-from ai_sast.core.project import has_decorator
+from flowsast.core.project import has_decorator
 
 # 'path' is climbing out of a folder with '../'. 'abs' is an absolute path,
 # which replaces the folder in os.path.join('/data', '/etc/passwd').

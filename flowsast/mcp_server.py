@@ -5,10 +5,10 @@ import sys
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from ai_sast import __version__
-from ai_sast.core.output import count_severities, summary_line
-from ai_sast.core.rules import SEVERITIES
-from ai_sast.pipeline import ScanResult, scan, scan_source
+from flowsast import __version__
+from flowsast.core.output import count_severities, summary_line
+from flowsast.core.rules import SEVERITIES
+from flowsast.pipeline import ScanResult, scan, scan_source
 
 MAX_CODE_LINE = 300
 MAX_LISTED = 20
@@ -96,7 +96,7 @@ def build_server(root: Path):
     from mcp.types import ToolAnnotations
     from pydantic import Field
 
-    server = MCPServer("ai-sast", title="AI Vulnerability Scanner", instructions=INSTRUCTIONS,
+    server = MCPServer("flowsast", title="FlowSAST", instructions=INSTRUCTIONS,
                        version=__version__, log_level="WARNING")
     read_only = ToolAnnotations(read_only_hint=True, destructive_hint=False,
                                 idempotent_hint=True, open_world_hint=False)
@@ -138,7 +138,7 @@ def build_server(root: Path):
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        prog="ai-sast-mcp",
+        prog="flowsast-mcp",
         description="MCP server for AI coding assistants. The assistant starts it; see the README for the setup.")
     parser.add_argument("--root", metavar="FOLDER",
                         help="the only folder that may be scanned (default: the project the assistant is opened in)")

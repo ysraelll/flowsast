@@ -3,15 +3,15 @@ import argparse
 import os
 import sys
 
-from ai_sast import __version__
-from ai_sast.core.output import FORMATS, to_markdown, to_text
-from ai_sast.core.rules import SEVERITIES
-from ai_sast.pipeline import scan
+from flowsast import __version__
+from flowsast.core.output import FORMATS, to_markdown, to_text
+from flowsast.core.rules import SEVERITIES
+from flowsast.pipeline import scan
 
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
-        prog="ai-sast",
+        prog="flowsast",
         description="Finds security problems in Python code without running it.",
         epilog="Exit codes: 0 = passed, 1 = findings at or above --fail-on, "
                "2 = error, or some files could not be analyzed.")
@@ -35,7 +35,7 @@ def log(message: str):
 
 
 def add_explanations(result, model: str):
-    from ai_sast.llm.reporter import LLMReporter, LLMUnavailable
+    from flowsast.llm.reporter import LLMReporter, LLMUnavailable
 
     if model.endswith("cloud"):
         log(f"[!] '{model}' is a cloud model: parts of the scanned code will leave this computer.")

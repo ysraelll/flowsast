@@ -1,8 +1,8 @@
 """Every rule must catch the vulnerable form and accept the safe one."""
 import pytest
 
-from ai_sast.core.sast import StaticAnalyzer
-from ai_sast.ml.classifier import MaliciousCodeClassifier
+from flowsast.core.sast import StaticAnalyzer
+from flowsast.ml.classifier import MaliciousCodeClassifier
 
 
 def analyze(code):

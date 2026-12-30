@@ -1,6 +1,6 @@
-# 🛡️ AI Vulnerability Scanner (SAST)
+# 🛡️ FlowSAST
 
-[![Tests](https://github.com/ysraelll/AI-Vulnerability-Scanner-SAST/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ysraelll/AI-Vulnerability-Scanner-SAST/actions/workflows/tests.yml)
+[![Tests](https://github.com/ysraelll/flowsast/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ysraelll/flowsast/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -11,15 +11,15 @@ Finds security problems in Python code **without running it**. Fixed rules decid
 You need **Python 3.11+**. The scanner itself uses no other packages.
 
 ```bash
-pipx install git+https://github.com/ysraelll/AI-Vulnerability-Scanner-SAST.git
-ai-sast path/to/your/project
+pipx install git+https://github.com/ysraelll/flowsast.git
+flowsast path/to/your/project
 ```
 
 No `pipx`? Use `pip install` with the same address inside a virtual environment. Or run it without installing:
 
 ```bash
-git clone https://github.com/ysraelll/AI-Vulnerability-Scanner-SAST.git
-cd AI-Vulnerability-Scanner-SAST
+git clone https://github.com/ysraelll/flowsast.git
+cd flowsast
 python cli.py examples/vulnerable_app.py   # try the demo
 ```
 
@@ -76,9 +76,9 @@ It follows data from web requests (Flask, Django, FastAPI and others) through va
 Install [Ollama](https://ollama.com), then:
 
 ```bash
-pipx inject ai-sast ollama      # or: pip install ollama
+pipx inject flowsast ollama      # or: pip install ollama
 ollama pull gemma4
-ai-sast path/to/project --ai --report report.md
+flowsast path/to/project --ai --report report.md
 ```
 
 If Ollama runs on another computer, set the `OLLAMA_HOST` environment variable. A `.env` file is not read, because it could belong to the project being scanned.
@@ -90,25 +90,25 @@ The model only explains findings and cannot add or remove them, because scanned 
 The scanner includes an MCP server, so an AI coding assistant can run it for you. Install it with the `mcp` extra:
 
 ```bash
-pipx install --force "ai-sast[mcp] @ git+https://github.com/ysraelll/AI-Vulnerability-Scanner-SAST.git"
+pipx install --force "flowsast[mcp] @ git+https://github.com/ysraelll/flowsast.git"
 ```
 
 Then add it to the assistant you use, for all your projects:
 
 ```bash
-claude mcp add --scope user ai-sast -- ai-sast-mcp     # Claude Code
-gemini mcp add --scope user ai-sast ai-sast-mcp        # Gemini CLI
-codex mcp add ai-sast -- ai-sast-mcp                   # Codex
+claude mcp add --scope user flowsast -- flowsast-mcp     # Claude Code
+gemini mcp add --scope user flowsast flowsast-mcp        # Gemini CLI
+codex mcp add flowsast -- flowsast-mcp                   # Codex
 ```
 
-Open the assistant in your project and ask, for example: *"Scan this project with ai-sast and explain the high findings."*
+Open the assistant in your project and ask, for example: *"Scan this project with flowsast and explain the high findings."*
 
 | Tool | Purpose |
 |---|---|
 | `scan` | Scan the project, or one file or folder in it |
 | `scan_code` | Check a piece of code before it is saved |
 
-- The server only reads files, and only inside the folder where the assistant was opened. To set another folder, add `--root /path/to/project` after `ai-sast-mcp`.
+- The server only reads files, and only inside the folder where the assistant was opened. To set another folder, add `--root /path/to/project` after `flowsast-mcp`.
 - The server itself sends nothing over the network. The assistant receives the findings, including the lines of code they are about, and passes them to its AI provider. Values recognized as hardcoded secrets are hidden.
 - Scanned code can contain text written to mislead an AI. The server tells the assistant to treat results as data, but that is no guarantee, so review its changes.
 
@@ -130,8 +130,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - run: pip install git+https://github.com/ysraelll/AI-Vulnerability-Scanner-SAST.git
-      - run: ai-sast . --exclude tests --format sarif --output results.sarif
+      - run: pip install git+https://github.com/ysraelll/flowsast.git
+      - run: flowsast . --exclude tests --format sarif --output results.sarif
       - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: always()
         with:

@@ -6,9 +6,9 @@ import types
 
 import pytest
 
-from ai_sast.cli import main
-from ai_sast.llm.reporter import build_messages
-from ai_sast.core.sast import StaticAnalyzer
+from flowsast.cli import main
+from flowsast.llm.reporter import build_messages
+from flowsast.core.sast import StaticAnalyzer
 
 VULNERABLE = "import os\nos.system(x)\n"
 

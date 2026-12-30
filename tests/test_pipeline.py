@@ -1,6 +1,6 @@
-from ai_sast.core.ingestion import FileIngestor
-from ai_sast.core.sast import StaticAnalyzer
-from ai_sast.ml.classifier import MaliciousCodeClassifier
+from flowsast.core.ingestion import FileIngestor
+from flowsast.core.sast import StaticAnalyzer
+from flowsast.ml.classifier import MaliciousCodeClassifier
 
 def test_file_ingestion_single_file(tmp_path):
     """Test that a single .py file is correctly ingested."""
